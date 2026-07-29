@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P2P Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- ============ SCREEN 1: Account picker ============ -->
+  <main id="screen-select" class="screen screen-select">
+    <div class="passbook">
+      <div class="passbook-cover">
+        <p class="eyebrow">peer &rarr; peer</p>
+        <h1 class="brand">P2P Ledger</h1>
+        <p class="tagline">choose an account to continue</p>
+      </div>
+
+      <div id="user-list" class="user-list">
+        <p class="hint">loading accounts&hellip;</p>
+      </div>
+
+      <button id="btn-new-account" class="ticket-btn" type="button">+ open new account</button>
+
+      <form id="form-new-account" class="new-account-form hidden" novalidate>
+        <div class="field">
+          <label for="new-name">name</label>
+          <input id="new-name" name="name" type="text" required maxlength="60" placeholder="e.g. Priya Sharma" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="new-email">email</label>
+          <input id="new-email" name="email" type="email" required maxlength="100" placeholder="priya@example.com" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="new-balance">opening balance</label>
+          <input id="new-balance" name="balance" type="number" min="0" step="0.01" value="1000" required>
+        </div>
+        <div id="new-account-error" class="form-error hidden"></div>
+        <div class="form-actions">
+          <button type="button" id="btn-cancel-new" class="btn-ghost">cancel</button>
+          <button type="submit" class="btn-stamp">create account</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- ============ SCREEN 2: Dashboard ============ -->
+  <main id="screen-dashboard" class="screen screen-dashboard hidden">
+    <header class="topbar">
+      <div class="brand-mark">P2P Ledger</div>
+      <div class="who">
+        <span id="current-user-name">&mdash;</span>
+        <button id="btn-logout" class="btn-link" type="button">switch account</button>
+      </div>
+    </header>
+
+    <div class="board">
+      <section class="col-left">
+
+        <div class="card balance-card">
+          <p class="label">balance</p>
+          <p class="balance-amount">&#8377;<span id="balance-value">0.00</span></p>
+          <p class="balance-note">single-currency ledger balance &mdash; see note below</p>
+          <button id="btn-refresh-balance" class="btn-ghost small" type="button">refresh</button>
+        </div>
+
+        <div class="card slip-card">
+          <p class="slip-title">transfer slip</p>
+          <form id="form-transfer" novalidate>
+            <div class="field">
+              <label for="receiver">pay to</label>
+              <select id="receiver" name="receiver" required></select>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="amount">amount</label>
+                <input id="amount" name="amount" type="number" min="0.01" step="0.01" required placeholder="0.00">
+              </div>
+              <div class="field field-currency">
+                <label for="currency">currency</label>
+                <select id="currency" name="currency">
+                  <option value="INR">INR</option>
+                  <option value="USD">USD</option>
+                  <option value="EUR">EUR</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="remarks">note <span id="remarks-count" class="count">0/50</span></label>
+              <input id="remarks" name="remarks" type="text" maxlength="50" placeholder="e.g. dinner share" autocomplete="off">
+            </div>
+            <div id="transfer-error" class="form-error hidden"></div>
+            <button type="submit" id="btn-send" class="btn-stamp full">send &rarr;</button>
+          </form>
+        </div>
+
+      </section>
+
+      <section class="col-right">
+        <div class="card ledger-card">
+          <div class="ledger-header">
+            <p class="slip-title">ledger &mdash; activity</p>
+            <select id="filter-status" class="filter-select">
+              <option value="">all statuses</option>
+              <option value="PENDING">pending</option>
+              <option value="PROCESSING">processing</option>
+              <option value="COMPLETED">completed</option>
+              <option value="FAILED">failed</option>
+              <option value="REFUNDED">refunded</option>
+            </select>
+          </div>
+
+          <div id="ledger-list" class="ledger-list">
+            <p class="hint">loading activity&hellip;</p>
+          </div>
+
+          <div class="pagination">
+            <button id="btn-prev-page" class="btn-ghost small" type="button">&lsaquo; prev</button>
+            <span id="page-indicator" class="page-indicator">page 1 of 1</span>
+            <button id="btn-next-page" class="btn-ghost small" type="button">next &rsaquo;</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
